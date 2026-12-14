@@ -1,0 +1,464 @@
+{
+  "name": "code-runner-maintained",
+  "displayName": "Code Runner (Maintained)",
+  "description": "Run C, C++, Java, JS, PHP, Python, Go, Rust and 50+ languages with one click. Maintained fork of Code Runner: CVE-2025-65715 fixed, selected Python venv, Stop in terminal, arguments, paths with spaces, no telemetry.",
+  "version": "1.0.0",
+  "publisher": "arvtekearn",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "code runner",
+    "run code",
+    "python",
+    "c++",
+    "java",
+    "javascript",
+    "multi-root ready",
+    "maintained"
+  ],
+  "bugs": {
+    "url": "https://github.com/ArvtekEarn/code-runner-maintained/issues"
+  },
+  "homepage": "https://github.com/ArvtekEarn/code-runner-maintained#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ArvtekEarn/code-runner-maintained"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/ArvtekEarn"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-runner-maintained.run",
+        "title": "Run Code",
+        "category": "Code Runner",
+        "icon": "$(play)"
+      },
+      {
+        "command": "code-runner-maintained.runWithArgs",
+        "title": "Run Code with Arguments...",
+        "category": "Code Runner"
+      },
+      {
+        "command": "code-runner-maintained.runCustomCommand",
+        "title": "Run Custom Command",
+        "category": "Code Runner"
+      },
+      {
+        "command": "code-runner-maintained.runByLanguage",
+        "title": "Run By Language",
+        "category": "Code Runner"
+      },
+      {
+        "command": "code-runner-maintained.stop",
+        "title": "Stop Code Run",
+        "category": "Code Runner",
+        "icon": "$(debug-stop)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "code-runner-maintained.run",
+        "key": "ctrl+alt+n"
+      },
+      {
+        "command": "code-runner-maintained.runCustomCommand",
+        "key": "ctrl+alt+k"
+      },
+      {
+        "command": "code-runner-maintained.runByLanguage",
+        "key": "ctrl+alt+j"
+      },
+      {
+        "command": "code-runner-maintained.stop",
+        "key": "ctrl+alt+m",
+        "when": "code-runner-maintained.codeRunning"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "!inOutput && config.code-runner.showRunCommandInEditorContextMenu",
+          "command": "code-runner-maintained.run",
+          "group": "navigation"
+        },
+        {
+          "when": "inOutput && !config.code-runner.runInTerminal",
+          "command": "code-runner-maintained.stop",
+          "group": "stop-code-run"
+        }
+      ],
+      "editor/title/run": [
+        {
+          "when": "config.code-runner.showRunIconInEditorTitleMenu && !code-runner-maintained.hideRunIcon",
+          "command": "code-runner-maintained.run",
+          "group": "navigation"
+        },
+        {
+          "when": "config.code-runner.showRunIconInEditorTitleMenu && !code-runner-maintained.hideRunIcon",
+          "command": "code-runner-maintained.runWithArgs",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "config.code-runner.showStopIconInEditorTitleMenu && code-runner-maintained.codeRunning",
+          "command": "code-runner-maintained.stop",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "when": "!explorerResourceIsFolder && config.code-runner.showRunCommandInExplorerContextMenu",
+          "command": "code-runner-maintained.run",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "code-runner-maintained.stop",
+          "when": "code-runner-maintained.codeRunning"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Run Code configuration",
+      "properties": {
+        "code-runner.executorMapByGlob": {
+          "type": "object",
+          "default": {
+            "pom.xml": "cd $dir && mvn clean package"
+          },
+          "description": "Set the executor by glob.",
+          "scope": "resource"
+        },
+        "code-runner.executorMap": {
+          "type": "object",
+          "default": {
+            "javascript": "node",
+            "java": "cd $dir && javac $fileName && java $fileNameWithoutExt",
+            "c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            "zig": "zig run",
+            "cpp": "cd $dir && g++ $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            "objective-c": "cd $dir && gcc -framework Cocoa $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            "php": "php",
+            "python": "$pythonPath -u $fullFileName",
+            "perl": "perl",
+            "perl6": "perl6",
+            "ruby": "ruby",
+            "go": "go run",
+            "lua": "lua",
+            "groovy": "groovy",
+            "powershell": "powershell -ExecutionPolicy ByPass -File",
+            "bat": "cmd /c",
+            "shellscript": "bash",
+            "fsharp": "fsi",
+            "csharp": "dotnet run $fullFileName",
+            "vbscript": "cscript //Nologo",
+            "typescript": "ts-node",
+            "coffeescript": "coffee",
+            "scala": "scala",
+            "swift": "swift",
+            "julia": "julia",
+            "crystal": "crystal",
+            "ocaml": "ocaml",
+            "r": "Rscript",
+            "applescript": "osascript",
+            "clojure": "lein exec",
+            "haxe": "haxe --cwd $dirWithoutTrailingSlash --run $fileNameWithoutExt",
+            "rust": "cd $dir && rustc $fileName && $dir$fileNameWithoutExt",
+            "racket": "racket",
+            "scheme": "csi -script",
+            "ahk": "autohotkey",
+            "autoit": "autoit3",
+            "dart": "dart",
+            "pascal": "cd $dir && fpc $fileName && $dir$fileNameWithoutExt",
+            "d": "cd $dir && dmd $fileName && $dir$fileNameWithoutExt",
+            "haskell": "runghc",
+            "nim": "nim compile --verbosity:0 --hints:off --run",
+            "lisp": "sbcl --script",
+            "kit": "kitc --run",
+            "v": "v run",
+            "sass": "sass --style expanded",
+            "scss": "scss --style expanded",
+            "less": "cd $dir && lessc $fileName $fileNameWithoutExt.css",
+            "FortranFreeForm": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            "fortran-modern": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            "fortran_fixed-form": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            "fortran": "cd $dir && gfortran $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            "sml": "cd $dir && sml $fileName",
+            "mojo": "mojo run",
+            "erlang": "escript",
+            "spwn": "spwn build",
+            "pkl": "cd $dir && pkl eval -f yaml $fileName -o $fileNameWithoutExt.yaml",
+            "gleam": "gleam run -m $fileNameWithoutExt"
+          },
+          "description": "Set the executor of each language. Placeholders: $workspaceRoot $dir $dirWithoutTrailingSlash $fullFileName $fileName $fileNameWithoutExt $driveLetter $pythonPath $args. Names with spaces are quoted for you.",
+          "scope": "resource"
+        },
+        "code-runner.executorMapByFileExtension": {
+          "type": "object",
+          "default": {
+            ".vb": "cd $dir && vbc /nologo $fileName && $dir$fileNameWithoutExt",
+            ".vbs": "cscript //Nologo",
+            ".scala": "scala",
+            ".jl": "julia",
+            ".cr": "crystal",
+            ".ml": "ocaml",
+            ".zig": "zig run",
+            ".exs": "elixir",
+            ".hx": "haxe --cwd $dirWithoutTrailingSlash --run $fileNameWithoutExt",
+            ".rkt": "racket",
+            ".scm": "csi -script",
+            ".ahk": "autohotkey",
+            ".au3": "autoit3",
+            ".kt": "cd $dir && kotlinc $fileName -include-runtime -d $fileNameWithoutExt.jar && java -jar $fileNameWithoutExt.jar",
+            ".kts": "kotlinc -script",
+            ".dart": "dart",
+            ".pas": "cd $dir && fpc $fileName && $dir$fileNameWithoutExt",
+            ".pp": "cd $dir && fpc $fileName && $dir$fileNameWithoutExt",
+            ".d": "cd $dir && dmd $fileName && $dir$fileNameWithoutExt",
+            ".hs": "runhaskell",
+            ".nim": "nim compile --verbosity:0 --hints:off --run",
+            ".csproj": "dotnet run --project",
+            ".fsproj": "dotnet run --project",
+            ".lisp": "sbcl --script",
+            ".kit": "kitc --run",
+            ".v": "v run",
+            ".vsh": "v run",
+            ".sass": "sass --style expanded",
+            ".cu": "cd $dir && nvcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+            ".ring": "ring",
+            ".sml": "cd $dir && sml $fileName",
+            ".mojo": "mojo run",
+            ".erl": "escript",
+            ".spwn": "spwn build",
+            ".pkl": "cd $dir && pkl eval -f yaml $fileName -o $fileNameWithoutExt.yaml",
+            ".gleam": "gleam run -m $fileNameWithoutExt"
+          },
+          "description": "Set the executor of each file extension.",
+          "scope": "resource"
+        },
+        "code-runner.customCommand": {
+          "type": "string",
+          "default": "echo Hello",
+          "description": "Set the custom command to run.",
+          "scope": "resource"
+        },
+        "code-runner.languageIdToFileExtensionMap": {
+          "type": "object",
+          "default": {
+            "bat": ".bat",
+            "powershell": ".ps1",
+            "typescript": ".ts"
+          },
+          "description": "Set the mapping of languageId to file extension.",
+          "scope": "resource"
+        },
+        "code-runner.defaultLanguage": {
+          "type": "string",
+          "default": "",
+          "description": "Set the default language to run.",
+          "scope": "resource"
+        },
+        "code-runner.cwd": {
+          "type": "string",
+          "default": "",
+          "description": "Set the working directory.",
+          "scope": "resource"
+        },
+        "code-runner.fileDirectoryAsCwd": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to use the directory of the file to be executed as the working directory.",
+          "scope": "resource"
+        },
+        "code-runner.clearPreviousOutput": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to clear previous output before each run.",
+          "scope": "resource"
+        },
+        "code-runner.saveAllFilesBeforeRun": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to save all files before running.",
+          "scope": "resource"
+        },
+        "code-runner.saveFileBeforeRun": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to save the current file before running.",
+          "scope": "resource"
+        },
+        "code-runner.showExecutionMessage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to show extra execution message like [Running] ... and [Done] ...",
+          "scope": "resource"
+        },
+        "code-runner.runInTerminal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to run code in Integrated Terminal.",
+          "scope": "resource"
+        },
+        "code-runner.terminalRoot": {
+          "type": "string",
+          "default": "",
+          "description": "For Windows system, replaces the Windows style drive letter in the command with a Unix style root when using a custom shell as the terminal, like Bash or Cgywin. Example: Setting this to '/mnt/' will replace 'C:\\path' with '/mnt/c/path'",
+          "scope": "resource"
+        },
+        "code-runner.preserveFocus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to preserve focus on code editor after code run is triggered.",
+          "scope": "resource"
+        },
+        "code-runner.ignoreSelection": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to ignore selection to always run entire file.",
+          "scope": "resource"
+        },
+        "code-runner.showRunIconInEditorTitleMenu": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to show 'Run Code' icon in editor title menu.",
+          "scope": "resource"
+        },
+        "code-runner.showStopIconInEditorTitleMenu": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to show 'Stop code run' icon in the editor title menu when code is running.",
+          "scope": "resource"
+        },
+        "code-runner.showRunCommandInEditorContextMenu": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to show 'Run Code' command in editor context menu.",
+          "scope": "resource"
+        },
+        "code-runner.showRunCommandInExplorerContextMenu": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to show 'Run Code' command in explorer context menu.",
+          "scope": "resource"
+        },
+        "code-runner.temporaryFileName": {
+          "type": "string",
+          "default": "tempCodeRunnerFile",
+          "description": "Temporary file name used in running selected code snippet. When it is set as empty, the file name will be random.",
+          "scope": "resource"
+        },
+        "code-runner.respectShebang": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to respect Shebang to run code.",
+          "scope": "resource"
+        },
+        "code-runner.confirmWorkspaceCommands": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Ask before running a command that the workspace's own settings (.vscode/settings.json) define, once per workspace and command (CVE-2025-65715: a cloned repository can set any shell command)."
+        },
+        "code-runner.hideRunIconForLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Language ids for which the Run button is hidden from the editor title (e.g. [\"dart\"] when another extension has its own Run button)."
+        },
+        "code-runner.restartTerminalBeforeRun": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run in a fresh terminal each time (runInTerminal). A previous run that is still going (e.g. waiting for input) is always restarted."
+        },
+        "code-runner.terminalReadyTimeout": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 0,
+          "description": "How long (ms) to wait for a new terminal's shell to be ready before sending the command (prevents the dropped first character and runs before a venv is activated). 0 = don't wait."
+        },
+        "code-runner.terminalStartupDelay": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Extra wait (ms) after a new terminal is ready, e.g. when a slow conda/venv activation must finish first."
+        },
+        "code-runner.useShellIntegration": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run through VS Code's terminal shell integration when available: Stop works in the terminal, temp files are removed when the run ends."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "code-runner-output",
+        "mimetypes": [
+          "text/x-code-output"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "code-runner-output",
+        "scopeName": "code-runner.output",
+        "path": "./syntaxes/code-runner-output.tmLanguage"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --target=node18 --format=cjs --external:vscode --outfile=dist/extension.js",
+    "build:test": "esbuild src/command.ts src/trust.ts --platform=node --target=node18 --format=cjs --outdir=out-test",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "npm run build:test && node --test test/unit/",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-yarn"
+  },
+  "devDependencies": {
+    "@types/micromatch": "^4.0.10",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "micromatch": "^4.0.8",
+    "tree-kill": "^1.2.2",
+    "typescript": "^7.0.2"
+  },
+  "author": "ArvtekEarn",
+  "license": "MIT",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode the workspace's own Code Runner settings (commands, cwd, maps) are ignored and you are asked before a run.",
+      "restrictedConfigurations": [
+        "code-runner.executorMap",
+        "code-runner.executorMapByGlob",
+        "code-runner.executorMapByFileExtension",
+        "code-runner.customCommand",
+        "code-runner.cwd",
+        "code-runner.terminalRoot",
+        "code-runner.defaultLanguage",
+        "code-runner.respectShebang",
+        "code-runner.temporaryFileName",
+        "code-runner.languageIdToFileExtensionMap"
+      ]
+    }
+  }
+}
