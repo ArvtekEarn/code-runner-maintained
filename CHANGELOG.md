@@ -19,6 +19,10 @@ First release of the maintained fork of Code Runner 0.12.2 (formulahendry.code-r
 ## Original Code Runner history
 
 ### 0.12.2 (2024-04-05)
+
+## 1.0.1 (2026-12-15)
+
+- The Sponsor link (VS Code Extensions view, Marketplace, Open VSX) and the README point to a pay-what-you-want support page: https://arvtek.gumroad.com/l/support. It replaces the GitHub Sponsors link, which led nowhere. No code change.
 * Add support for Erlang
 * Add support for SPWN
 * Add support for Pkl

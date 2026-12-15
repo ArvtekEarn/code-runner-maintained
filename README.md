@@ -190,5 +190,9 @@ To set whether to preserve focus on code editor after code run is triggered (def
 * C#: needs the .NET 10 SDK (`dotnet run file.cs`). Prefer scriptcs? Set `"code-runner.executorMap": { "csharp": "scriptcs" }`.
 * TypeScript needs [ts-node](https://github.com/TypeStrong/ts-node) (or set `"typescript": "npx tsx"`); Clojure needs [Leiningen](https://leiningen.org/) and [lein-exec](https://github.com/kumarshantanu/lein-exec).
 
+## Support
+
+Free and open source, and it stays free. If it saves you time, you can [chip in what you like](https://arvtek.gumroad.com/l/support) (pay what you want): it pays for the fixes and for testing each new VS Code release.
+
 ## Issues and credits
 Report problems at [ArvtekEarn/code-runner-maintained](https://github.com/ArvtekEarn/code-runner-maintained/issues). Based on Code Runner by [Jun Han](https://github.com/formulahendry) and its contributors (MIT). Not affiliated with the original author or Microsoft.
