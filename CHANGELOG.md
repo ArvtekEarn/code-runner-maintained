@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.0.2 (with the support page)
+* Removed the Sponsor link (it pointed to a GitHub Sponsors page that does not exist).
+
+## 1.0.1 (16 December 2026)
+* Removed the Sponsor link (it pointed to a GitHub Sponsors page that does not exist).
+
 ## 1.0.0 (Code Runner (Maintained), 2026-12-14)
 First release of the maintained fork of Code Runner 0.12.2 (formulahendry.code-runner, MIT).
 * Security: CVE-2025-65715 (#1272). Commands defined by the workspace's own settings need your OK (once per workspace

@@ -2,7 +2,7 @@
   "name": "code-runner-maintained",
   "displayName": "Code Runner (Maintained)",
   "description": "Run C, C++, Java, JS, PHP, Python, Go, Rust and 50+ languages with one click. Maintained fork of Code Runner: CVE-2025-65715 fixed, selected Python venv, Stop in terminal, arguments, paths with spaces, no telemetry.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "arvtekearn",
   "icon": "images/icon.png",
   "engines": {
