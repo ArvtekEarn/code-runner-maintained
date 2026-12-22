@@ -1,8 +1,8 @@
 {
   "name": "code-runner-maintained",
-  "displayName": "Code Runner (Maintained)",
-  "description": "Run C, C++, Java, JS, PHP, Python, Go, Rust and 50+ languages with one click. Maintained fork of Code Runner: CVE-2025-65715 fixed, selected Python venv, Stop in terminal, arguments, paths with spaces, no telemetry.",
-  "version": "1.0.1",
+  "displayName": "Code Runner (Maintained) - Run Code in Python, C++, Java, JS",
+  "description": "Run code in Python, C, C++, Java, JavaScript, PHP, Go, Rust and 50+ languages with one click: a file or the selection. Maintained fork of Code Runner: uses your selected Python venv, Stop works in the terminal, arguments, paths with spaces, asks before a workspace's own commands run (CVE-2025-65715), no telemetry.",
+  "version": "1.0.2",
   "publisher": "arvtekearn",
   "icon": "images/icon.png",
   "engines": {
@@ -12,16 +12,7 @@
     "Programming Languages",
     "Other"
   ],
-  "keywords": [
-    "code runner",
-    "run code",
-    "python",
-    "c++",
-    "java",
-    "javascript",
-    "multi-root ready",
-    "maintained"
-  ],
+  "keywords": ["code runner", "code-runner", "run code", "run python", "run java", "run c++", "run javascript", "runner", "python", "c++", "c", "java", "javascript", "typescript", "multi-root ready", "maintained"],
   "bugs": {
     "url": "https://github.com/ArvtekEarn/code-runner-maintained/issues"
   },
