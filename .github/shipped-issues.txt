@@ -1,0 +1,3 @@
+# Requests answered by a released version: one number per line, then the version.
+# On a push to main, .github/workflows/close-issues.yml closes each one still open as completed.
+1 1.1.0 code-runner.terminalMode (perFile, new)

@@ -1,0 +1,26 @@
+name: Close shipped requests
+# Closes the requests listed in .github/shipped-issues.txt as "completed" once the version that answers them is out.
+# No comment is posted: the changelog and the release carry the answer.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/shipped-issues.txt', '.github/workflows/close-issues.yml']
+permissions:
+  contents: read
+  issues: write
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Close listed requests that are still open
+        run: |
+          grep -oE '^[0-9]+' .github/shipped-issues.txt | while read -r n; do
+            state=$(gh issue view "$n" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+            echo "#$n: $state"
+            if [ "$state" = "OPEN" ]; then
+              gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason completed
+            fi
+          done
