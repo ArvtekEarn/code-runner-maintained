@@ -28,6 +28,7 @@ A maintained fork of [Code Runner](https://github.com/formulahendry/vscode-code-
 * **Run with arguments:** `F1` → **Code Runner: Run Code with Arguments...**
 * **Stop:** `Ctrl+Alt+M`, the stop button, or `F1` → **Code Runner: Stop Code Run**.
 * **Pick a language:** `Ctrl+Alt+J` (**Run By Language**). **Custom command:** `Ctrl+Alt+K` (`code-runner.customCommand`).
+* **A server and a client at the same time:** set `"code-runner.runInTerminal": true` and `"code-runner.terminalMode": "perFile"`.
 * Input (`input()`, `scanf`, `Scanner`): set `"code-runner.runInTerminal": true`; the Output panel is read-only.
 
 If the original Code Runner is still installed, both add a Run button and the same shortcuts: uninstall the original (your settings stay).
@@ -143,6 +144,21 @@ To set whether to show extra execution message like [Running] ... and [Done] ...
 }
 ```
 
+To keep a server running while you run a client (or any other file), give each file its own terminal (default is `shared`):
+```json
+{
+    "code-runner.runInTerminal": true,
+    "code-runner.terminalMode": "perFile"
+}
+```
+| `terminalMode` | Run | Stop (`Ctrl+Alt+M`) |
+|---|---|---|
+| `shared` | One `Code` terminal. Running another file ends a run that is still going. | Ends the run in the `Code` terminal. |
+| `perFile` | One terminal per file: `Code: server.py`, `Code: client.py`. Running a file again reuses its terminal; if it is still running, it is ended first (`Ctrl+C`; if it hasn't ended after 2 seconds, its terminal is replaced). Other files keep running. | Ends the run of the file open in the editor, else the run in the terminal in front. If neither is running, it asks which run to stop. |
+| `new` | A new terminal every time, `Code: client.py`, `Code: client.py (2)`... Earlier ones stay open until you close them. | As `perFile`; when the open file runs several times, the one in the terminal in front, else the latest. |
+
+Files with the same name get their folder in the terminal name (`Code: api/server.py`). A selection, **Run By Language** and the custom command use the terminal of the open file. Without [shell integration](https://code.visualstudio.com/docs/terminal/shell-integration) (e.g. cmd.exe) files still get their own terminals, but the extension can't tell whether a program is still running: Stop does nothing, and a run in a terminal that is still busy is typed into the program there, unless `code-runner.restartTerminalBeforeRun` is on.
+
 To set whether to preserve focus on code editor after code run is triggered (default is true, the code editor will keep focus; when it is false, Terminal or Output Channel will take focus):
 ```json
 {
@@ -172,7 +188,8 @@ To set whether to preserve focus on code editor after code run is triggered (def
 |---|---|---|
 | `code-runner.confirmWorkspaceCommands` | `true` | Ask before running a command defined by the workspace's own settings (CVE-2025-65715). Only in your user settings. |
 | `code-runner.hideRunIconForLanguages` | `[]` | Language ids without the Run button, e.g. `["dart"]`. |
-| `code-runner.restartTerminalBeforeRun` | `false` | Fresh terminal for every run. |
+| `code-runner.restartTerminalBeforeRun` | `false` | Fresh terminal for every run (with `terminalMode` `perFile`: only that file's terminal is replaced). |
+| `code-runner.terminalMode` | `"shared"` | Which terminal a run uses with `runInTerminal`: `shared`, `perFile` (a server and a client side by side) or `new`. See above. |
 | `code-runner.terminalReadyTimeout` | `3000` | Max ms to wait for a new terminal's shell before sending the command. |
 | `code-runner.terminalStartupDelay` | `0` | Extra ms after that, for slow conda/venv activation. |
 | `code-runner.useShellIntegration` | `true` | Run through terminal shell integration when available (Stop, temp-file clean-up). |

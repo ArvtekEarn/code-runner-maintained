@@ -2,7 +2,7 @@
   "name": "code-runner-maintained",
   "displayName": "Code Runner (Maintained) - Run Code in Python, C++, Java, JS",
   "description": "Run code in Python, C, C++, Java, JavaScript, PHP, Go, Rust and 50+ languages with one click: a file or the selection. Maintained fork of Code Runner: uses your selected Python venv, Stop works in the terminal, arguments, paths with spaces, asks before a workspace's own commands run (CVE-2025-65715), no telemetry.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "publisher": "arvtekearn",
   "icon": "images/icon.png",
   "engines": {
@@ -303,6 +303,22 @@
           "description": "Whether to run code in Integrated Terminal.",
           "scope": "resource"
         },
+        "code-runner.terminalMode": {
+          "type": "string",
+          "enum": [
+            "shared",
+            "perFile",
+            "new"
+          ],
+          "enumDescriptions": [
+            "One \"Code\" terminal for every run. Running another file ends the run that is still going.",
+            "One terminal per file, e.g. \"Code: server.py\". Running a file again reuses its terminal, or restarts it if it is still running; other files keep running.",
+            "A new terminal for every run. Earlier ones stay open and keep running."
+          ],
+          "default": "shared",
+          "description": "Which terminal a run uses when code-runner.runInTerminal is on.",
+          "scope": "resource"
+        },
         "code-runner.terminalRoot": {
           "type": "string",
           "default": "",
@@ -374,7 +390,7 @@
         "code-runner.restartTerminalBeforeRun": {
           "type": "boolean",
           "default": false,
-          "description": "Run in a fresh terminal each time (runInTerminal). A previous run that is still going (e.g. waiting for input) is always restarted."
+          "description": "Run in a fresh terminal each time (runInTerminal). A previous run that is still going in that terminal (e.g. waiting for input) is always restarted. With terminalMode perFile: only that file's terminal."
         },
         "code-runner.terminalReadyTimeout": {
           "type": "number",
@@ -413,7 +429,7 @@
   },
   "scripts": {
     "build": "esbuild src/extension.ts --bundle --platform=node --target=node18 --format=cjs --external:vscode --outfile=dist/extension.js",
-    "build:test": "esbuild src/command.ts src/trust.ts --platform=node --target=node18 --format=cjs --outdir=out-test",
+    "build:test": "esbuild src/command.ts src/trust.ts src/terminals.ts --platform=node --target=node18 --format=cjs --outdir=out-test && esbuild src/codeManager.ts --bundle --platform=node --target=node18 --format=cjs --external:vscode --outdir=out-test",
     "typecheck": "tsc --noEmit -p .",
     "test": "npm run build:test && node --test test/unit/",
     "vscode:prepublish": "npm run build",

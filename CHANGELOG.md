@@ -1,5 +1,13 @@
 # Change Log
 
+## 1.1.0 (24 December 2026)
+* New setting `code-runner.terminalMode` for runs in the terminal ([#1](https://github.com/ArvtekEarn/code-runner-maintained/issues/1)):
+  * `shared` (default): one `Code` terminal, as before.
+  * `perFile`: one terminal per file (`Code: server.py`, `Code: client.py`), so a server keeps running while you run a
+    client. Running a file again reuses or restarts only its own terminal.
+  * `new`: a new terminal for every run; earlier ones keep running.
+* Stop with several runs going: ends the run of the open file, else the one in the terminal in front, else asks.
+
 ## 1.0.2 (22 December 2026)
 * Store listing: clearer name, description and keywords, so the extension is easier to find. No code change.
 

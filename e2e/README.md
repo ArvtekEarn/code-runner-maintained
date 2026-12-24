@@ -11,3 +11,17 @@
 | 5 run a selection in the terminal → temp file removed | PASS | FAIL: `tempCodeRunnerFile.py` left in the folder |
 
 Screenshot: `images/vscode-web-e2e.png`. Check the port is free first (another agent's server may be on it).
+
+## Terminal modes (1.1.0, 24 Dec 2026)
+
+`--part modes` runs checks 6-12 only (`--part basic`: 1-5). `server.py` is a real socket server, `client.py` connects to it.
+
+| Check | 1.1.0 | 1.0.2 |
+|---|---|---|
+| 6 default (`shared`): running another file ends the first | PASS | PASS |
+| 7 `perFile`: the server keeps running, the client runs twice in its own terminal | PASS | FAIL (no such setting) |
+| 8 `perFile`: running the server again restarts only its terminal | PASS | FAIL |
+| 9 `perFile`: Stop asks when the open file isn't running, ends it when it is | PASS | FAIL |
+| 10 `perFile`: a terminal closed by hand is replaced | PASS | PASS (shared terminal) |
+| 11 `perFile` without shell integration | PASS | FAIL |
+| 12 `new`: three runs side by side, Stop ends the one in front | PASS | FAIL |
